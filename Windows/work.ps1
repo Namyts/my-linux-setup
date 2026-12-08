@@ -1,9 +1,13 @@
 $ErrorActionPreference = "Stop"
 
 $Type = "default"
+$Cmd  = "agent"
 for ($i = 0; $i -lt $args.Count; $i++) {
     if ($args[$i] -eq "--type") {
         $Type = $args[$i + 1]
+        $i++
+    } elseif ($args[$i] -eq "-c") {
+        $Cmd = $args[$i + 1]
         $i++
     }
 }
@@ -24,4 +28,4 @@ docker run --rm -it `
     -v "${WorkDir}:/home/app" `
     -v "${CursorDir}:/root/.cursor" `
     $Image `
-    agent
+    $Cmd
