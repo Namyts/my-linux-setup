@@ -20,6 +20,7 @@ $CursorDir = Join-Path $env:USERPROFILE ".cursor"
 docker build -t $Image $ContextDir
 
 docker run --rm -it `
+    -e CURSOR_API_KEY `
     -v "${WorkDir}:/home/app" `
     -v "${CursorDir}:/root/.cursor" `
     $Image `

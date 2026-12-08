@@ -8,4 +8,4 @@ ENV PATH="/root/.local/bin:${PATH}"
 RUN mkdir -p /home/app
 WORKDIR /home/app
 
-CMD sleep infinity
+CMD ["sleep", "infinity"]
