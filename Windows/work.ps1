@@ -1,16 +1,16 @@
 $ErrorActionPreference = "Stop"
 
 $Type = "default"
-$Cmd  = "agent"
+$Cmd  = @()
 for ($i = 0; $i -lt $args.Count; $i++) {
     if ($args[$i] -eq "--type") {
         $Type = $args[$i + 1]
         $i++
-    } elseif ($args[$i] -eq "-c") {
-        $Cmd = $args[$i + 1]
-        $i++
+    } else {
+        $Cmd += $args[$i]
     }
 }
+if ($Cmd.Count -eq 0) { $Cmd = @("agent") }
 
 $ContextDir = Join-Path $PSScriptRoot "dockerfiles\$Type"
 if (-not (Test-Path (Join-Path $ContextDir "Dockerfile"))) {
