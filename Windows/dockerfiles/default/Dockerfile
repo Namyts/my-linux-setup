@@ -1,6 +1,6 @@
 FROM ubuntu
 
-RUN apt update && apt install -y curl
+RUN apt update && apt install -y curl git
 
 RUN curl https://cursor.com/install -fsS | bash
 ENV PATH="/root/.local/bin:${PATH}"
